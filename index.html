@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подготовка к Экзаменам — Математика & Физика</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050810;
+  --bg2: #080d18;
+  --bg3: #0c1225;
+  --neon-cyan: #00f5ff;
+  --neon-magenta: #ff00ff;
+  --neon-green: #39ff14;
+  --neon-yellow: #ffff00;
+  --neon-orange: #ff6600;
+  --neon-blue: #4d79ff;
+  --text: #c8d8f0;
+  --text-dim: #6a85b0;
+  --border: rgba(0,245,255,0.2);
+  --glow-cyan: 0 0 10px #00f5ff, 0 0 30px rgba(0,245,255,0.4);
+  --glow-magenta: 0 0 10px #ff00ff, 0 0 30px rgba(255,0,255,0.4);
+  --glow-green: 0 0 10px #39ff14, 0 0 30px rgba(57,255,20,0.3);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Floating orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 20s infinite alternate ease-in-out;
+}
+.orb1 { width:500px; height:500px; background:#00f5ff; top:-100px; left:-100px; animation-delay:0s; }
+.orb2 { width:400px; height:400px; background:#ff00ff; bottom:-100px; right:-100px; animation-delay:-10s; }
+.orb3 { width:300px; height:300px; background:#39ff14; top:40%; left:50%; animation-delay:-5s; }
+
+@keyframes drift {
+  0% { transform: translate(0,0) scale(1); }
+  100% { transform: translate(60px,40px) scale(1.1); }
+}
+
+/* Header */
+header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 50px 20px 40px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(0,245,255,0.05) 0%, transparent 100%);
+}
+
+.header-badge {
+  display: inline-block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--neon-green);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  border: 1px solid var(--neon-green);
+  padding: 4px 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--glow-green);
+}
+
+h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.4rem, 4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.2;
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-magenta) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+}
+
+/* Search + progress bar */
+.controls {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5,8,16,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 200px;
+  background: rgba(0,245,255,0.05);
+  border: 1px solid rgba(0,245,255,0.3);
+  color: var(--neon-cyan);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  outline: none;
+  transition: all 0.3s;
+}
+.search-box::placeholder { color: var(--text-dim); }
+.search-box:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  background: rgba(0,245,255,0.08);
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--text-dim);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  padding: 7px 14px;
+  cursor: pointer;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--neon-magenta);
+  color: var(--neon-magenta);
+  box-shadow: var(--glow-magenta);
+}
+.filter-btn.active { background: rgba(255,0,255,0.08); }
+
+.progress-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.progress-bar-outer {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  position: relative;
+}
+.progress-bar-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+  width: 0%;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+.progress-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--neon-cyan);
+  white-space: nowrap;
+}
+
+/* Category tabs */
+.category-nav {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  gap: 8px;
+  padding: 14px 20px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.category-nav::-webkit-scrollbar { display: none; }
+
+.cat-tab {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text-dim);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 6px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s;
+  text-transform: uppercase;
+}
+.cat-tab[data-cat="math"]:hover, .cat-tab[data-cat="math"].active {
+  border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: var(--glow-cyan);
+  background: rgba(0,245,255,0.07);
+}
+.cat-tab[data-cat="physics"]:hover, .cat-tab[data-cat="physics"].active {
+  border-color: var(--neon-orange); color: var(--neon-orange);
+  box-shadow: 0 0 10px var(--neon-orange), 0 0 30px rgba(255,102,0,0.3);
+  background: rgba(255,102,0,0.07);
+}
+.cat-tab[data-cat="astro"]:hover, .cat-tab[data-cat="astro"].active {
+  border-color: var(--neon-magenta); color: var(--neon-magenta); box-shadow: var(--glow-magenta);
+  background: rgba(255,0,255,0.07);
+}
+.cat-tab[data-cat="all"]:hover, .cat-tab[data-cat="all"].active {
+  border-color: var(--neon-green); color: var(--neon-green); box-shadow: var(--glow-green);
+  background: rgba(57,255,20,0.07);
+}
+
+/* Main layout */
+main {
+  position: relative;
+  z-index: 5;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px 20px 80px;
+}
+
+/* Question cards */
+.question-card {
+  margin-bottom: 18px;
+  border: 1px solid rgba(0,245,255,0.15);
+  background: linear-gradient(135deg, rgba(8,13,24,0.95) 0%, rgba(12,18,37,0.9) 100%);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.question-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  transition: width 0.3s;
+}
+.question-card[data-cat="physics"]::before { background: var(--neon-orange); box-shadow: 0 0 10px var(--neon-orange); }
+.question-card[data-cat="astro"]::before { background: var(--neon-magenta); box-shadow: var(--glow-magenta); }
+
+.question-card.open {
+  border-color: rgba(0,245,255,0.4);
+  box-shadow: 0 0 20px rgba(0,245,255,0.08), inset 0 0 30px rgba(0,245,255,0.02);
+}
+.question-card[data-cat="physics"].open { border-color: rgba(255,102,0,0.4); box-shadow: 0 0 20px rgba(255,102,0,0.08); }
+.question-card[data-cat="astro"].open { border-color: rgba(255,0,255,0.4); box-shadow: 0 0 20px rgba(255,0,255,0.08); }
+
+.question-card.done::after {
+  content: '✓';
+  position: absolute;
+  top: 12px; right: 50px;
+  color: var(--neon-green);
+  font-size: 0.85rem;
+  text-shadow: var(--glow-green);
+}
+
+/* Card header */
+.q-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+.q-header:hover { background: rgba(255,255,255,0.02); }
+
+.q-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  min-width: 36px;
+  padding: 4px 8px;
+  border: 1px solid rgba(0,245,255,0.3);
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+.question-card[data-cat="physics"] .q-num { color: var(--neon-orange); border-color: rgba(255,102,0,0.3); }
+.question-card[data-cat="astro"] .q-num { color: var(--neon-magenta); border-color: rgba(255,0,255,0.3); }
+
+.q-title {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.q-arrow {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.question-card.open .q-arrow { transform: rotate(180deg); color: var(--neon-cyan); }
+.question-card[data-cat="physics"].open .q-arrow { color: var(--neon-orange); }
+.question-card[data-cat="astro"].open .q-arrow { color: var(--neon-magenta); }
+
+.done-btn {
+  background: transparent;
+  border: 1px solid rgba(57,255,20,0.3);
+  color: var(--text-dim);
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: 'Share Tech Mono', monospace;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.done-btn:hover { border-color: var(--neon-green); color: var(--neon-green); }
+.question-card.done .done-btn { border-color: var(--neon-green); color: var(--neon-green); box-shadow: var(--glow-green); }
+
+/* Answer body */
+.q-body {
+  display: none;
+  padding: 0 20px 22px 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  animation: slideDown 0.3s ease;
+}
+.question-card.open .q-body { display: block; }
+
+@keyframes slideDown {
+  from { opacity:0; transform: translateY(-8px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+.q-body p, .q-body li {
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.q-body ul, .q-body ol {
+  padding-left: 20px;
+  margin-bottom: 12px;
+}
+.q-body li { margin-bottom: 5px; }
+
+.q-body h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  margin: 18px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(0,245,255,0.15);
+}
+.question-card[data-cat="physics"] .q-body h3 { color: var(--neon-orange); border-color: rgba(255,102,0,0.2); }
+.question-card[data-cat="astro"] .q-body h3 { color: var(--neon-magenta); border-color: rgba(255,0,255,0.2); }
+
+/* Formula boxes */
+.formula {
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(0,245,255,0.2);
+  border-left: 3px solid var(--neon-cyan);
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--neon-cyan);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.question-card[data-cat="physics"] .formula { border-left-color: var(--neon-orange); color: var(--neon-orange); border-color: rgba(255,102,0,0.2); }
+.question-card[data-cat="astro"] .formula { border-left-color: var(--neon-magenta); color: var(--neon-magenta); border-color: rgba(255,0,255,0.2); }
+
+/* Highlight boxes */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(0,245,255,0.04) 0%, rgba(0,245,255,0.01) 100%);
+  border: 1px solid rgba(0,245,255,0.15);
+  padding: 14px 16px;
+  margin: 12px 0;
+  position: relative;
+}
+.highlight-box::before {
+  content: '◈';
+  position: absolute;
+  top: -8px; left: 12px;
+  font-size: 0.7rem;
+  color: var(--neon-cyan);
+  background: var(--bg2);
+  padding: 0 4px;
+}
+
+/* Keyword highlight */
+.kw { color: var(--neon-yellow); font-weight: 600; }
+.kw2 { color: var(--neon-green); font-weight: 600; }
+.kw3 { color: var(--neon-magenta); }
+
+/* Section dividers */
+.section-header {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 24px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+}
+.section-header.math { color: var(--neon-cyan); }
+.section-header.math::after { background: linear-gradient(90deg, rgba(0,245,255,0.3), transparent); }
+.section-header.physics { color: var(--neon-orange); }
+.section-header.physics::after { background: linear-gradient(90deg, rgba(255,102,0,0.3), transparent); }
+.section-header.astro { color: var(--neon-magenta); }
+.section-header.astro::after { background: linear-gradient(90deg, rgba(255,0,255,0.3), transparent); }
+
+/* Footer */
+footer {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid var(--border);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: rgba(0,245,255,0.3); }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,245,255,0.6); }
+
+/* Scan line overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 200;
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<header>
+  <div class="header-badge">ЭКЗАМЕНАЦИОННЫЕ БИЛЕТЫ — 50 ВОПРОСОВ</div>
+  <h1>МАТЕМАТИКА × ФИЗИКА<br>& АСТРОНОМИЯ</h1>
+  <p class="subtitle">// Подготовка к профилирующим экзаменам //</p>
+</header>
+
+<div class="controls">
+  <input type="text" class="search-box" placeholder="🔍 Поиск по вопросам..." id="searchInput" oninput="filterCards()">
+  <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">ВСЕ</button>
+  <button class="filter-btn" data-filter="open" onclick="setFilter('open',this)">ОТКРЫТЫЕ</button>
+  <button class="filter-btn" data-filter="done" onclick="setFilter('done',this)">ИЗУЧЕНО</button>
+  <div class="progress-wrap">
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+    <span class="progress-label" id="progressLabel">0 / 50</span>
+  </div>
+</div>
+
+<div class="category-nav">
+  <button class="cat-tab active" data-cat="all" onclick="filterCat('all',this)">ВСЕ РАЗДЕЛЫ</button>
+  <button class="cat-tab" data-cat="math" onclick="filterCat('math',this)">📐 МАТЕМАТИКА</button>
+  <button class="cat-tab" data-cat="physics" onclick="filterCat('physics',this)">⚡ ФИЗИКА</button>
+  <button class="cat-tab" data-cat="astro" onclick="filterCat('astro',this)">🌌 АСТРОНОМИЯ</button>
+</div>
+
+<main id="mainContent">
+
+<div class="section-header math">📐 Математика — Основы анализа</div>
+
+<!-- Q1 -->
+<div class="question-card" data-cat="math" data-id="1">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">01</span>
+    <span class="q-title">Понятие множества. Основные числовые множества. Операции над множествами</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Понятие множества</h3>
+    <p><span class="kw">Множество</span> — одно из фундаментальных понятий математики (принимается без определения — аксиоматически). Это совокупность объектов, называемых <span class="kw2">элементами</span> множества. Обозначают множества заглавными латинскими буквами: A, B, M; элементы — строчными: a, b, x.</p>
+    <p>Запись: <code>a ∈ A</code> — «a принадлежит A», <code>b ∉ A</code> — «b не принадлежит A».<br>
+    Пустое множество: <code>∅</code> — не содержит ни одного элемента.</p>
+    <h3>Основные числовые множества</h3>
+    <ul>
+      <li><span class="kw">ℕ</span> — Натуральные числа: {1, 2, 3, …}</li>
+      <li><span class="kw">ℤ</span> — Целые числа: {…, −2, −1, 0, 1, 2, …}</li>
+      <li><span class="kw">ℚ</span> — Рациональные числа: числа вида p/q, где p∈ℤ, q∈ℕ. Включают конечные и периодические дроби.</li>
+      <li><span class="kw">𝕀</span> — Иррациональные числа: числа, не представимые в виде дроби (√2, π, e…)</li>
+      <li><span class="kw">ℝ</span> — Вещественные числа: ℝ = ℚ ∪ 𝕀. Соответствуют точкам числовой прямой.</li>
+      <li><span class="kw">ℂ</span> — Комплексные числа: z = a + bi, где i² = −1.</li>
+    </ul>
+    <p>Включение: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ</p>
+    <h3>Операции над множествами</h3>
+    <div class="formula">A ∪ B = {x : x∈A или x∈B}    — Объединение
+A ∩ B = {x : x∈A и x∈B}      — Пересечение
+A \ B = {x : x∈A и x∉B}      — Разность
+Ā = {x : x∈U, x∉A}           — Дополнение (U — универсум)
+A × B = {(a,b) : a∈A, b∈B}   — Декартово произведение</div>
+    <h3>Законы алгебры множеств</h3>
+    <div class="highlight-box">
+      <p><span class="kw">Законы де Моргана:</span><br>
+      <code>̄(A ∪ B) = Ā ∩ B̄</code> &nbsp;и&nbsp; <code>̄(A ∩ B) = Ā ∪ B̄</code></p>
+      <p>Коммутативность: A∪B = B∪A, A∩B = B∩A<br>
+      Ассоциативность: (A∪B)∪C = A∪(B∪C)<br>
+      Дистрибутивность: A∩(B∪C) = (A∩B)∪(A∩C)</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="question-card" data-cat="math" data-id="2">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">02</span>
+    <span class="q-title">Последовательности. Предел числовой последовательности. Признаки существования предела. Основные теоремы о пределе</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Последовательность</h3>
+    <p><span class="kw">Числовая последовательность</span> — функция f: ℕ → ℝ. Обозначается {xₙ} или (x₁, x₂, …, xₙ, …).</p>
+    <p>Примеры: xₙ = 1/n → (1, 1/2, 1/3, …); xₙ = (−1)ⁿ → (−1, 1, −1, 1, …)</p>
+    <h3>Предел последовательности</h3>
+    <p>Число <span class="kw">a</span> называется пределом последовательности {xₙ}, если:</p>
+    <div class="formula">lim(n→∞) xₙ = a  ⟺
+∀ε > 0  ∃N(ε)∈ℕ : ∀n > N  |xₙ − a| < ε</div>
+    <p>Геометрический смысл: в любой ε-окрестности точки a содержатся все члены последовательности, начиная с некоторого номера N.</p>
+    <h3>Признаки существования предела</h3>
+    <ul>
+      <li><span class="kw">Теорема Вейерштрасса:</span> монотонная ограниченная последовательность имеет предел.</li>
+      <li><span class="kw">Теорема о сжатой переменной (о сэндвиче):</span> если aₙ ≤ xₙ ≤ bₙ и lim aₙ = lim bₙ = a, то lim xₙ = a.</li>
+    </ul>
+    <h3>Основные теоремы о пределах</h3>
+    <div class="formula">Если lim xₙ = a, lim yₙ = b, то:
+  lim(xₙ ± yₙ) = a ± b
+  lim(xₙ · yₙ) = a · b
+  lim(xₙ / yₙ) = a/b  (b ≠ 0)</div>
+    <div class="highlight-box">
+      <p>Важный предел: <span class="kw">lim(n→∞) (1 + 1/n)ⁿ = e ≈ 2.71828</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="question-card" data-cat="math" data-id="3">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">03</span>
+    <span class="q-title">Сходящиеся последовательности, основные свойства. Критерий Коши сходимости</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Сходящаяся последовательность</h3>
+    <p><span class="kw">Сходящейся</span> называется последовательность, имеющая конечный предел. Иначе — расходящаяся.</p>
+    <h3>Основные свойства</h3>
+    <ul>
+      <li><span class="kw2">Единственность предела:</span> предел, если существует, единственен.</li>
+      <li><span class="kw2">Ограниченность:</span> всякая сходящаяся последовательность ограничена (|xₙ| ≤ M).</li>
+      <li><span class="kw2">Сохранение знака:</span> если lim xₙ = a > 0, то, начиная с некоторого N, xₙ > 0.</li>
+      <li><span class="kw2">Теорема о сжатой переменной.</span></li>
+      <li><span class="kw2">Арифметические операции:</span> предел суммы/произведения/частного.</li>
+    </ul>
+    <h3>Критерий Коши</h3>
+    <p>Последовательность {xₙ} сходится <span class="kw">тогда и только тогда</span>, когда она является фундаментальной (последовательностью Коши):</p>
+    <div class="formula">∀ε > 0  ∃N∈ℕ : ∀n,m > N  |xₙ − xₘ| < ε</div>
+    <div class="highlight-box">
+      <p>Смысл критерия Коши: члены последовательности могут быть сделаны сколь угодно близкими друг к другу, не зная самого предела. Это <span class="kw">внутренний</span> критерий сходимости, не требующий знания предела.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="question-card" data-cat="math" data-id="4">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">04</span>
+    <span class="q-title">Бесконечно малые и бесконечно большие величины. Сравнение бесконечно малых</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Бесконечно малые</h3>
+    <p><span class="kw">Бесконечно малой (б.м.)</span> при x→a называется функция α(x), если lim(x→a) α(x) = 0.</p>
+    <p>Свойства б.м.: сумма и произведение конечного числа б.м. — б.м.; произведение б.м. на ограниченную — б.м.</p>
+    <h3>Бесконечно большие</h3>
+    <p><span class="kw">Бесконечно большой (б.б.)</span> называется функция f(x), если lim(x→a) |f(x)| = +∞.</p>
+    <div class="formula">Связь: если α(x) — б.м. (≠0), то 1/α(x) — б.б., и наоборот.</div>
+    <h3>Сравнение бесконечно малых</h3>
+    <p>Пусть α и β — б.м. при x→a. Рассматривают lim(α/β):</p>
+    <ul>
+      <li>lim(α/β) = 0 → α = <span class="kw">о(β)</span> — α <em>бесконечно малая более высокого порядка</em></li>
+      <li>lim(α/β) = ∞ → β = о(α)</li>
+      <li>lim(α/β) = c ≠ 0 → α и β — <span class="kw2">одного порядка малости</span></li>
+      <li>lim(α/β) = 1 → α и β — <span class="kw">эквивалентные</span> б.м.: α ~ β</li>
+    </ul>
+    <h3>Таблица эквивалентных б.м. при x→0</h3>
+    <div class="formula">sin x ~ x      tg x ~ x       arcsin x ~ x
+ln(1+x) ~ x   eˣ − 1 ~ x    (1+x)ᵅ − 1 ~ αx
+1 − cos x ~ x²/2             arctan x ~ x</div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="question-card" data-cat="math" data-id="5">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">05</span>
+    <span class="q-title">Понятие функции. Способы задания функций. Свойства функции</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Понятие функции</h3>
+    <p><span class="kw">Функция</span> f: X → Y — правило, по которому каждому элементу x∈X (область определения D(f)) ставится в соответствие единственный элемент y∈Y. Обозначение: y = f(x).</p>
+    <h3>Способы задания</h3>
+    <ul>
+      <li><span class="kw">Аналитический:</span> формулой y = f(x). Явный (y выражено через x) или неявный (F(x,y)=0).</li>
+      <li><span class="kw">Табличный:</span> таблица соответствующих значений x и y.</li>
+      <li><span class="kw">Графический:</span> кривая на координатной плоскости.</li>
+      <li><span class="kw">Параметрический:</span> x = φ(t), y = ψ(t).</li>
+      <li><span class="kw">Рекуррентный:</span> через предыдущие значения (xₙ₊₁ = f(xₙ)).</li>
+    </ul>
+    <h3>Основные свойства</h3>
+    <ul>
+      <li><span class="kw2">Область определения D(f)</span> и <span class="kw2">область значений E(f).</span></li>
+      <li><span class="kw2">Чётность/Нечётность:</span> f(−x)=f(x) / f(−x)=−f(x).</li>
+      <li><span class="kw2">Периодичность:</span> f(x+T)=f(x) для всех x.</li>
+      <li><span class="kw2">Монотонность:</span> возрастающая/убывающая на промежутке.</li>
+      <li><span class="kw2">Ограниченность:</span> |f(x)| ≤ M.</li>
+      <li><span class="kw2">Непрерывность.</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="question-card" data-cat="math" data-id="6">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">06</span>
+    <span class="q-title">Предел функции. Основные теоремы о пределах. Раскрытие неопределённостей. Замечательные пределы</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Определение предела функции</h3>
+    <p>Число A называется пределом f(x) при x→a (определение Коши):</p>
+    <div class="formula">lim(x→a) f(x) = A  ⟺
+∀ε > 0  ∃δ > 0 : ∀x (0 < |x−a| < δ) → |f(x)−A| < ε</div>
+    <h3>Основные теоремы</h3>
+    <p>Предел суммы, произведения, частного (при знаменателе ≠ 0). Теорема о сжатой переменной. Предел монотонной ограниченной функции.</p>
+    <h3>Раскрытие неопределённостей</h3>
+    <div class="formula">Типы: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰</div>
+    <ul>
+      <li><span class="kw">0/0:</span> алгебраические преобразования, эквивалентные б.м., правило Лопиталя.</li>
+      <li><span class="kw">∞/∞:</span> делим числитель и знаменатель на старшую степень.</li>
+      <li><span class="kw">1^∞:</span> приводим к виду (1+α)^(1/α·f(x)) → e^(lim f(x)·α).</li>
+    </ul>
+    <h3>Замечательные пределы</h3>
+    <div class="formula">1-й:  lim(x→0) sin(x)/x = 1
+2-й:  lim(x→∞) (1 + 1/x)ˣ = e  ≈ 2.71828
+      lim(x→0) (1 + x)^(1/x) = e</div>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="question-card" data-cat="math" data-id="7">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">07</span>
+    <span class="q-title">Признаки возрастания и убывания. Экстремумы. Интервалы монотонности</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Признаки монотонности</h3>
+    <p>Если f дифференцируема на (a,b):</p>
+    <div class="formula">f'(x) > 0 на (a,b) → f возрастает на (a,b)
+f'(x) < 0 на (a,b) → f убывает на (a,b)
+f'(x) = 0 на (a,b) → f постоянна на (a,b)</div>
+    <h3>Экстремумы функции</h3>
+    <p><span class="kw">Максимум</span> в точке x₀: f(x₀) ≥ f(x) в некоторой окрестности x₀.<br>
+    <span class="kw">Минимум</span> в точке x₀: f(x₀) ≤ f(x).</p>
+    <p><span class="kw2">Необходимое условие:</span> f'(x₀) = 0 или f'(x₀) не существует (критическая точка).</p>
+    <h3>Достаточные условия</h3>
+    <ul>
+      <li><span class="kw">1-й признак:</span> если f'(x) меняет знак с + на − при прохождении через x₀ → максимум; с − на + → минимум.</li>
+      <li><span class="kw">2-й признак:</span> если f'(x₀)=0 и f''(x₀) < 0 → максимум; f''(x₀) > 0 → минимум.</li>
+    </ul>
+    <h3>Алгоритм нахождения интервалов монотонности</h3>
+    <ol>
+      <li>Найти D(f).</li>
+      <li>Найти f'(x).</li>
+      <li>Решить f'(x) = 0 и найти точки, где f' не существует.</li>
+      <li>Разбить D(f) этими точками на интервалы.</li>
+      <li>Определить знак f' на каждом интервале.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="question-card" data-cat="math" data-id="8">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">08</span>
+    <span class="q-title">Эквивалентные бесконечно малые и их применение для вычисления пределов</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Теорема о замене</h3>
+    <p>Если α ~ α₁ и β ~ β₁ при x→a, то:</p>
+    <div class="formula">lim(α/β) = lim(α₁/β₁)</div>
+    <p>Эквивалентные б.м. можно заменять при вычислении пределов типа 0/0, при этом замену нужно делать аккуратно (только в числителе или знаменателе целиком).</p>
+    <h3>Таблица эквивалентных б.м. при x→0</h3>
+    <div class="formula">sin x ~ x             arcsin x ~ x
+tan x ~ x             arctan x ~ x
+ln(1+x) ~ x           eˣ − 1 ~ x
+1 − cos x ~ x²/2      (1+x)ᵅ − 1 ~ αx
+sinh x ~ x            (aˣ − 1) ~ x·ln a</div>
+    <h3>Пример применения</h3>
+    <div class="formula">lim(x→0) [sin(3x) / ln(1+5x)]
+= lim [3x / 5x]  (sin 3x ~ 3x, ln(1+5x) ~ 5x)
+= 3/5</div>
+    <div class="highlight-box">
+      <p><span class="kw3">Важно:</span> нельзя заменять б.м. в сумме/разности! Например, sin x − x ≠ x − x = 0. Правильно: sin x − x ~ −x³/6.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="question-card" data-cat="math" data-id="9">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">09</span>
+    <span class="q-title">Определённый интеграл. Свойства. Формула Ньютона-Лейбница</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Определение</h3>
+    <p>Пусть f определена на [a,b]. Разобьём отрезок: a = x₀ < x₁ < … < xₙ = b. Сумма Римана:</p>
+    <div class="formula">Sₙ = Σ f(ξᵢ)·Δxᵢ,  где ξᵢ ∈ [xᵢ₋₁, xᵢ]
+
+Определённый интеграл: ∫ₐᵇ f(x)dx = lim(λ→0) Sₙ</div>
+    <p>λ = max Δxᵢ — мелкость разбиения. Геометрический смысл: площадь криволинейной трапеции.</p>
+    <h3>Свойства</h3>
+    <ul>
+      <li>∫ₐᵇ [f+g]dx = ∫ₐᵇ f dx + ∫ₐᵇ g dx</li>
+      <li>∫ₐᵇ c·f dx = c·∫ₐᵇ f dx</li>
+      <li>∫ₐᵇ f dx = ∫ₐᶜ f dx + ∫ᶜᵇ f dx</li>
+      <li>∫ₐᵃ f dx = 0; ∫ₐᵇ f dx = −∫ᵇₐ f dx</li>
+      <li>f ≥ 0 ⟹ ∫ₐᵇ f dx ≥ 0</li>
+      <li>|∫ₐᵇ f dx| ≤ ∫ₐᵇ |f| dx</li>
+    </ul>
+    <h3>Формула Ньютона-Лейбница</h3>
+    <div class="formula">∫ₐᵇ f(x)dx = F(b) − F(a) = F(x)|ₐᵇ
+
+где F'(x) = f(x) — первообразная функции f</div>
+    <p>Это главная теорема математического анализа, связывающая дифференцирование и интегрирование.</p>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="question-card" data-cat="math" data-id="10">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">10</span>
+    <span class="q-title">Полное исследование функции и построение графика</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Схема полного исследования</h3>
+    <ol>
+      <li><span class="kw">Область определения D(f)</span> — при каких x функция существует.</li>
+      <li><span class="kw">Чётность/нечётность</span> — проверить f(−x).</li>
+      <li><span class="kw">Периодичность</span> — для тригонометрических функций.</li>
+      <li><span class="kw">Нули и знак функции</span> — решить f(x)=0, определить знак.</li>
+      <li><span class="kw">Разрывы и асимптоты:</span><br>
+        &nbsp; — Вертикальные: x=a, где |f(x)|→∞<br>
+        &nbsp; — Горизонтальные: lim(x→±∞) f(x) = b → y=b<br>
+        &nbsp; — Наклонные: y=kx+b, k=lim f(x)/x, b=lim(f(x)−kx)</li>
+      <li><span class="kw">Монотонность и экстремумы</span> — через f'(x).</li>
+      <li><span class="kw">Выпуклость/вогнутость и точки перегиба</span> — через f''(x).<br>
+        f''(x) > 0 → выпуклость вверх (вогнутость), f''(x) < 0 → выпуклость вниз.</li>
+      <li><span class="kw">Построение графика</span> — нанести ключевые точки, учесть асимптоты.</li>
+    </ol>
+    <div class="highlight-box">
+      <p><span class="kw2">Точка перегиба</span> — точка, где f'' меняет знак и кривая переходит из выпуклой в вогнутую (или наоборот). Необходимое условие: f''(x₀)=0.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="question-card" data-cat="math" data-id="11">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">11</span>
+    <span class="q-title">Свойства непрерывных функций. Основные теоремы о непрерывных функциях</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Непрерывность в точке</h3>
+    <p>f непрерывна в точке x₀, если:</p>
+    <div class="formula">lim(x→x₀) f(x) = f(x₀)</div>
+    <p>Эквивалентно: lim(Δx→0) Δy = 0, т.е. бесконечно малому приращению аргумента соответствует бесконечно малое приращение функции.</p>
+    <h3>Виды разрывов</h3>
+    <ul>
+      <li><span class="kw">Устранимый разрыв</span> — предел существует, но ≠ f(x₀).</li>
+      <li><span class="kw">Разрыв 1-го рода</span> — оба односторонних предела конечны, но ≠ (скачок).</li>
+      <li><span class="kw">Разрыв 2-го рода</span> — хотя бы один односторонний предел = ∞.</li>
+    </ul>
+    <h3>Основные теоремы</h3>
+    <ul>
+      <li><span class="kw2">Теорема Вейерштрасса (1-я):</span> f непрерывна на [a,b] → f ограничена и достигает своих точных верхней и нижней граней (max и min).</li>
+      <li><span class="kw2">Теорема Вейерштрасса (2-я):</span> f непрерывна на [a,b], f(a)≠f(b) → f принимает все промежуточные значения.</li>
+      <li><span class="kw2">Теорема Больцано-Коши (о нуле):</span> если f непрерывна на [a,b] и f(a)·f(b) < 0, то ∃c∈(a,b): f(c)=0.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="question-card" data-cat="math" data-id="12">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">12</span>
+    <span class="q-title">Производная функции. Геометрический, механический и экономический смысл. Связь непрерывности и дифференцируемости</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Определение производной</h3>
+    <div class="formula">f'(x₀) = lim(Δx→0) [f(x₀+Δx) − f(x₀)] / Δx = lim(Δx→0) Δy/Δx</div>
+    <h3>Геометрический смысл</h3>
+    <p>f'(x₀) — угловой коэффициент касательной к графику в точке x₀: <span class="kw">k = tg φ = f'(x₀)</span>, где φ — угол наклона касательной к оси Ox.</p>
+    <h3>Механический смысл</h3>
+    <p>Если s = s(t) — закон движения, то <span class="kw">v(t) = s'(t)</span> — мгновенная скорость, <span class="kw">a(t) = v'(t) = s''(t)</span> — ускорение.</p>
+    <h3>Экономический смысл</h3>
+    <p><span class="kw">Предельные величины:</span> предельные издержки MC = C'(Q), предельная выручка MR = R'(Q). Показывают изменение при производстве дополнительной единицы.</p>
+    <h3>Связь непрерывности и дифференцируемости</h3>
+    <div class="highlight-box">
+      <p><span class="kw2">Теорема:</span> если f дифференцируема в x₀, то f непрерывна в x₀.<br>
+      <span class="kw3">Обратное неверно!</span> Пример: |x| непрерывна в 0, но не дифференцируема (нет касательной).</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="question-card" data-cat="math" data-id="13">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">13</span>
+    <span class="q-title">Основные правила дифференцирования функций одной переменной</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Правила дифференцирования</h3>
+    <div class="formula">(c)' = 0                   (xⁿ)' = n·xⁿ⁻¹
+(cu)' = cu'               (u±v)' = u'±v'
+(uv)' = u'v + uv'         (u/v)' = (u'v − uv')/v²</div>
+    <h3>Производные элементарных функций</h3>
+    <div class="formula">(sin x)' = cos x          (cos x)' = −sin x
+(tan x)' = 1/cos²x        (cot x)' = −1/sin²x
+(arcsin x)' = 1/√(1−x²)  (arccos x)' = −1/√(1−x²)
+(arctan x)' = 1/(1+x²)   (arccot x)' = −1/(1+x²)
+(eˣ)' = eˣ               (aˣ)' = aˣ·ln a
+(ln x)' = 1/x             (log_a x)' = 1/(x·ln a)
+(√x)' = 1/(2√x)           (|x|)' = x/|x|  (x≠0)</div>
+    <h3>Логарифмическое дифференцирование</h3>
+    <p>Для функций вида u(x)^v(x): взять ln y = v·ln u, затем дифференцировать неявно.</p>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="question-card" data-cat="math" data-id="14">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">14</span>
+    <span class="q-title">Уравнения касательной и нормали к кривой</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Касательная</h3>
+    <p>Касательная к кривой y=f(x) в точке M(x₀, y₀), где y₀=f(x₀):</p>
+    <div class="formula">y − y₀ = f'(x₀)·(x − x₀)</div>
+    <p>Угловой коэффициент касательной: k = f'(x₀) = tg φ.</p>
+    <h3>Нормаль</h3>
+    <p>Нормаль — прямая, перпендикулярная касательной в точке касания:</p>
+    <div class="formula">y − y₀ = −1/f'(x₀) · (x − x₀)    (f'(x₀) ≠ 0)</div>
+    <p>Если f'(x₀)=0 → касательная горизонтальна, нормаль вертикальна: x=x₀.<br>
+    Если f'(x₀)=∞ → касательная вертикальна, нормаль горизонтальна: y=y₀.</p>
+    <div class="highlight-box">
+      <p><span class="kw2">Пример:</span> y = x² в точке (1,1). f'(x)=2x, f'(1)=2.<br>
+      Касательная: y−1 = 2(x−1) → y=2x−1<br>
+      Нормаль: y−1 = −½(x−1) → y=−x/2+3/2</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="question-card" data-cat="math" data-id="15">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">15</span>
+    <span class="q-title">Производная сложной функции. Производная обратной функции</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Производная сложной функции (цепное правило)</h3>
+    <p>Если y=f(u), u=g(x), то:</p>
+    <div class="formula">y'ₓ = y'ᵤ · u'ₓ  =  f'(u) · g'(x)
+dy/dx = (dy/du) · (du/dx)</div>
+    <p>Для цепочки: y=f(u), u=φ(v), v=g(x):<br>
+    dy/dx = f'(u)·φ'(v)·g'(x)</p>
+    <div class="highlight-box">
+      <p><span class="kw2">Пример:</span> y = sin(x²). u=x², y=sin u.<br>
+      y' = cos(x²) · 2x = 2x·cos(x²)</p>
+    </div>
+    <h3>Производная обратной функции</h3>
+    <p>Если y=f(x) имеет обратную x=g(y), то:</p>
+    <div class="formula">g'(y) = 1 / f'(x)  ⟺  dx/dy = 1 / (dy/dx)</div>
+    <p>Применение: производные arcsin, arccos, arctan выводятся из производных sin, cos, tan.</p>
+    <div class="formula">Например: (arcsin x)' = 1/(sin y)' = 1/cos y = 1/√(1−x²)</div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="question-card" data-cat="math" data-id="16">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">16</span>
+    <span class="q-title">Функция, заданная параметрически. Производная параметрической функции</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Параметрическое задание</h3>
+    <p>Функция задана параметрически, если x и y выражены через параметр t:</p>
+    <div class="formula">x = φ(t),   y = ψ(t),   t ∈ [α, β]</div>
+    <p>Примеры: окружность x=R·cos t, y=R·sin t; циклоида x=R(t−sin t), y=R(1−cos t).</p>
+    <h3>Производная первого порядка</h3>
+    <div class="formula">y'ₓ = y'_t / x'_t = ψ'(t) / φ'(t)   (φ'(t) ≠ 0)</div>
+    <h3>Производная второго порядка</h3>
+    <div class="formula">y''ₓₓ = (y'ₓ)'_t / x'_t</div>
+    <div class="highlight-box">
+      <p><span class="kw2">Пример:</span> x=t², y=t³.<br>
+      x'_t = 2t, y'_t = 3t².<br>
+      y'ₓ = 3t²/(2t) = 3t/2</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q17 -->
+<div class="question-card" data-cat="math" data-id="17">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">17</span>
+    <span class="q-title">Функция, заданная неявно. Производная неявной функции</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Неявное задание</h3>
+    <p>Функция задана неявно, если связь между x и y дана уравнением F(x,y) = 0, а y явно не выражено.</p>
+    <p>Примеры: x²+y²=R² (окружность), x³+y³=3axy (листок Декарта).</p>
+    <h3>Метод нахождения производной</h3>
+    <p>Дифференцируем обе части уравнения F(x,y)=0 по x, считая y=y(x):</p>
+    <div class="formula">∂F/∂x + ∂F/∂y · y' = 0
+y' = −(∂F/∂x) / (∂F/∂y)   (∂F/∂y ≠ 0)</div>
+    <div class="highlight-box">
+      <p><span class="kw2">Пример:</span> x²+y²=25. Дифференцируем: 2x+2y·y'=0 → y'=−x/y.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q18 -->
+<div class="question-card" data-cat="math" data-id="18">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">18</span>
+    <span class="q-title">Первообразная функция и неопределённый интеграл. Свойства</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Первообразная</h3>
+    <p>F(x) называется <span class="kw">первообразной</span> f(x) на (a,b), если F'(x) = f(x) для всех x∈(a,b).</p>
+    <p>Если F(x) — одна первообразная, то все первообразные: F(x)+C, C∈ℝ.</p>
+    <h3>Неопределённый интеграл</h3>
+    <div class="formula">∫ f(x)dx = F(x) + C</div>
+    <h3>Свойства</h3>
+    <div class="formula">(∫f dx)' = f(x)          ∫f'dx = f(x)+C
+∫(f±g)dx = ∫f dx ± ∫g dx
+∫c·f dx = c·∫f dx</div>
+    <h3>Таблица основных интегралов</h3>
+    <div class="formula">∫xⁿdx = xⁿ⁺¹/(n+1)+C    ∫dx/x = ln|x|+C
+∫eˣdx = eˣ+C             ∫aˣdx = aˣ/ln a+C
+∫sin x dx = −cos x+C     ∫cos x dx = sin x+C
+∫dx/cos²x = tan x+C      ∫dx/sin²x = −cot x+C
+∫dx/√(1−x²) = arcsin x+C ∫dx/(1+x²) = arctan x+C</div>
+  </div>
+</div>
+
+<!-- Q19 -->
+<div class="question-card" data-cat="math" data-id="19">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">19</span>
+    <span class="q-title">Производные высших порядков. Дифференциалы высших порядков</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Производные высших порядков</h3>
+    <p>Производная n-го порядка: f⁽ⁿ⁾(x) = (f⁽ⁿ⁻¹⁾(x))' — производная от производной.</p>
+    <div class="formula">f'' = (f')' — вторая производная (кривизна, ускорение)
+f''' = (f'')' — третья производная и т.д.</div>
+    <h3>Формула Лейбница</h3>
+    <p>Для производной n-го порядка от произведения uv:</p>
+    <div class="formula">(uv)⁽ⁿ⁾ = Σ C(n,k) · u⁽ᵏ⁾ · v⁽ⁿ⁻ᵏ⁾  (k=0..n)</div>
+    <h3>Дифференциалы высших порядков</h3>
+    <div class="formula">d²y = f''(x)·dx²
+d³y = f'''(x)·dx³
+dⁿy = f⁽ⁿ⁾(x)·dxⁿ</div>
+    <div class="highlight-box">
+      <p><span class="kw3">Внимание:</span> инвариантность дифференциала 1-го порядка (dy = f'dx) не сохраняется для высших порядков при параметрической замене переменной.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q20 -->
+<div class="question-card" data-cat="math" data-id="20">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">20</span>
+    <span class="q-title">Дифференциал функции. Его геометрический смысл</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Определение дифференциала</h3>
+    <p>Если f дифференцируема в x₀, то:</p>
+    <div class="formula">Δy = f'(x₀)·Δx + o(Δx)  при Δx→0
+dy = f'(x₀)·Δx = f'(x₀)·dx — главная линейная часть Δy</div>
+    <h3>Геометрический смысл</h3>
+    <p>dy — приращение <span class="kw">ординаты касательной</span>, тогда как Δy — приращение самой функции. При малых Δx: Δy ≈ dy.</p>
+    <div class="formula">Δy − dy = o(Δx) — бесконечно малая высшего порядка</div>
+    <h3>Применение</h3>
+    <p>Приближённые вычисления: f(x₀+Δx) ≈ f(x₀) + f'(x₀)·Δx</p>
+    <div class="highlight-box">
+      <p><span class="kw2">Пример:</span> √(1.02) ≈ √1 + (1/2·√1)·0.02 = 1 + 0.01 = 1.01 (точное: 1.00995)</p>
+    </div>
+    <h3>Инвариантность формы дифференциала</h3>
+    <p>dy = f'(x)dx — справедливо как для независимой x, так и при x=φ(t).</p>
+  </div>
+</div>
+
+<!-- Q21 -->
+<div class="question-card" data-cat="math" data-id="21">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">21</span>
+    <span class="q-title">Двойные интегралы, их свойства. Вычисление в прямоугольных координатах</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Определение двойного интеграла</h3>
+    <p>Пусть D — замкнутая область, f(x,y) определена на D. Разбиём D на части ΔDᵢ с площадями ΔSᵢ:</p>
+    <div class="formula">∬_D f(x,y) dS = lim(λ→0) Σ f(ξᵢ,ηᵢ)·ΔSᵢ</div>
+    <p><span class="kw">Геометрический смысл:</span> при f≥0 — объём тела, ограниченного снизу D, сверху — поверхностью z=f(x,y).</p>
+    <h3>Свойства</h3>
+    <ul>
+      <li>Линейность: ∬(αf+βg)dS = α∬f dS + β∬g dS</li>
+      <li>Аддитивность: если D=D₁∪D₂, то ∬_D = ∬_{D₁} + ∬_{D₂}</li>
+      <li>Если f≥0, то ∬f dS ≥ 0</li>
+      <li>|∬f dS| ≤ ∬|f| dS</li>
+      <li>Теорема о среднем: ∬_D f dS = f(ξ,η)·S_D</li>
+    </ul>
+    <h3>Вычисление в прямоугольных координатах</h3>
+    <div class="formula">При D: a≤x≤b, φ₁(x)≤y≤φ₂(x):
+∬_D f dS = ∫ₐᵇ dx ∫_{φ₁(x)}^{φ₂(x)} f(x,y) dy</div>
+  </div>
+</div>
+
+<!-- Q22 -->
+<div class="question-card" data-cat="math" data-id="22">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">22</span>
+    <span class="q-title">Повторные интегралы. Сведение двойных интегралов к повторным</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Повторный интеграл</h3>
+    <p>Повторный интеграл — последовательное однократное интегрирование:</p>
+    <div class="formula">∫ₐᵇ [∫_{φ₁(x)}^{φ₂(x)} f(x,y) dy] dx</div>
+    <p>Сначала интегрируют по y (x фиксировано), затем по x.</p>
+    <h3>Теорема (Фубини)</h3>
+    <p>Если f непрерывна на замкнутой области D, то двойной интеграл равен повторному:</p>
+    <div class="formula">∬_D f(x,y) dxdy = ∫ₐᵇ dx ∫_{φ₁(x)}^{φ₂(x)} f(x,y) dy
+                     = ∫_c^d dy ∫_{ψ₁(y)}^{ψ₂(y)} f(x,y) dx</div>
+    <h3>Смена порядка интегрирования</h3>
+    <p>Иногда удобно сменить порядок — для этого нужно перестроить пределы интегрирования, исходя из области D. Нарисовать область D и определить новые пределы.</p>
+  </div>
+</div>
+
+<!-- Q23 -->
+<div class="question-card" data-cat="math" data-id="23">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">23</span>
+    <span class="q-title">Несобственные интегралы. Сходящийся и расходящийся несобственный интеграл</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Несобственный интеграл (бесконечные пределы)</h3>
+    <div class="formula">∫_a^{+∞} f(x)dx = lim(b→+∞) ∫_a^b f(x)dx
+
+∫_{-∞}^{+∞} f(x)dx = ∫_{-∞}^c f dx + ∫_c^{+∞} f dx</div>
+    <p>Если предел существует и конечен → интеграл <span class="kw2">сходится</span>; иначе — <span class="kw">расходится</span>.</p>
+    <h3>Несобственный интеграл (разрыв подынтегральной функции)</h3>
+    <div class="formula">Если f неограничена в точке b:
+∫_a^b f(x)dx = lim(ε→0⁺) ∫_a^{b−ε} f(x)dx</div>
+    <h3>Признаки сходимости</h3>
+    <ul>
+      <li><span class="kw">Признак сравнения:</span> 0≤f(x)≤g(x) и ∫g сходится → ∫f сходится.</li>
+      <li><span class="kw">Абсолютная сходимость:</span> если ∫|f|dx сходится, то ∫f dx тоже.</li>
+      <li><span class="kw">Эталон:</span> ∫_1^∞ dx/xᵖ сходится при p>1, расходится при p≤1.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q24 -->
+<div class="question-card" data-cat="math" data-id="24">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">24</span>
+    <span class="q-title">Метод подстановки и интегрирование по частям в определённом интеграле</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Метод подстановки</h3>
+    <div class="formula">∫_a^b f(x)dx,  пусть x=φ(t), dx=φ'(t)dt
+При x=a → t=α, при x=b → t=β:
+∫_a^b f(x)dx = ∫_α^β f(φ(t))·φ'(t)dt</div>
+    <p><span class="kw3">Важно:</span> при подстановке меняются пределы интегрирования!</p>
+    <div class="highlight-box">
+      <p><span class="kw2">Пример:</span> ∫₀¹ x·√(1+x²)dx. Пусть u=1+x², du=2x dx.<br>
+      x=0→u=1, x=1→u=2: = (1/2)∫₁² √u du = (1/2)·(2/3)u^(3/2)|₁² = (1/3)(2√2−1)</p>
+    </div>
+    <h3>Интегрирование по частям</h3>
+    <div class="formula">∫_a^b u dv = [u·v]_a^b − ∫_a^b v du</div>
+    <p>Выбор u: ILATE (Inverse trig, Log, Algebraic, Trig, Exponential) — берут u в порядке этого списка.</p>
+    <div class="highlight-box">
+      <p><span class="kw2">Пример:</span> ∫₀^π x·sin x dx. u=x, dv=sin x dx → du=dx, v=−cos x.<br>
+      = [−x·cos x]₀^π + ∫₀^π cos x dx = π + [sin x]₀^π = π</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q25 -->
+<div class="question-card" data-cat="math" data-id="25">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">25</span>
+    <span class="q-title">Основные теоремы дифференциального исчисления: Ферма, Ролля, Коши, Лагранжа</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Теорема Ферма</h3>
+    <p>Если f дифференцируема в точке x₀ — точке локального экстремума, то <span class="kw">f'(x₀) = 0</span>.</p>
+    <h3>Теорема Ролля</h3>
+    <p>Если f: [a,b]→ℝ непрерывна на [a,b], дифференцируема на (a,b) и f(a)=f(b), то:</p>
+    <div class="formula">∃c ∈ (a,b) : f'(c) = 0</div>
+    <p>Смысл: если функция возвращается к тому же значению, она где-то имеет горизонтальную касательную.</p>
+    <h3>Теорема Лагранжа (о среднем значении)</h3>
+    <p>Если f непрерывна на [a,b] и дифференцируема на (a,b), то:</p>
+    <div class="formula">∃c ∈ (a,b) : f'(c) = [f(b)−f(a)] / (b−a)</div>
+    <p>Смысл: существует точка, где мгновенная скорость = средней скорости. Хорда параллельна касательной.</p>
+    <h3>Теорема Коши (обобщённая)</h3>
+    <p>Если f, g непрерывны на [a,b], дифференцируемы на (a,b), g'(x)≠0:</p>
+    <div class="formula">∃c ∈ (a,b) : f'(c)/g'(c) = [f(b)−f(a)] / [g(b)−g(a)]</div>
+    <p>Применение: вывод правила Лопиталя.</p>
+    <h3>Правило Лопиталя</h3>
+    <div class="formula">lim f(x)/g(x) [форма 0/0 или ∞/∞] = lim f'(x)/g'(x)</div>
+  </div>
+</div>
+
+<!-- PHYSICS SECTION -->
+<div class="section-header physics">⚡ Физика — Молекулярная физика, Термодинамика, Электромагнетизм</div>
+
+<!-- Q26 -->
+<div class="question-card" data-cat="physics" data-id="26">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">26</span>
+    <span class="q-title">Основное уравнение МКТ. Понятие температуры. Распределение Больцмана. Распределение скоростей по Максвеллу</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Основное уравнение МКТ идеального газа</h3>
+    <div class="formula">p = (1/3) · n · m₀ · ⟨v²⟩ = (2/3) · n · ⟨Eₖ⟩
+
+где n — концентрация молекул (м⁻³)
+    m₀ — масса одной молекулы
+    ⟨v²⟩ — средний квадрат скорости
+    ⟨Eₖ⟩ = m₀⟨v²⟩/2 — средняя кинетическая энергия молекулы</div>
+    <h3>Понятие температуры</h3>
+    <p>Температура — мера средней кинетической энергии теплового движения молекул:</p>
+    <div class="formula">⟨Eₖ⟩ = (3/2) · k · T,  k = 1.38·10⁻²³ Дж/К — постоянная Больцмана</div>
+    <p>Шкалы: Кельвина (T, абсолютная), Цельсия (t = T − 273.15), Фаренгейта (°F = 9/5·°C + 32).</p>
+    <h3>Распределение Больцмана</h3>
+    <p>Число частиц с энергией E в поле потенциальных сил:</p>
+    <div class="formula">n = n₀ · exp(−U/kT)
+Барометрическая формула: p = p₀ · exp(−mgh/kT)</div>
+    <h3>Распределение Максвелла</h3>
+    <p>Функция распределения молекул по скоростям:</p>
+    <div class="formula">f(v) = 4π·n·(m₀/2πkT)^(3/2) · v² · exp(−m₀v²/2kT)
+
+Наиболее вероятная скорость: v* = √(2kT/m₀)
+Средняя скорость:             ⟨v⟩ = √(8kT/πm₀)
+Среднеквадратичная скорость:  v_rms = √(3kT/m₀)</div>
+  </div>
+</div>
+
+<!-- Q27 -->
+<div class="question-card" data-cat="physics" data-id="27">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">27</span>
+    <span class="q-title">Реальные газы. Уравнение Ван-дер-Ваальса</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Отличия реального газа от идеального</h3>
+    <ul>
+      <li>Молекулы имеют <span class="kw">конечный объём</span> (собственный объём b).</li>
+      <li>Между молекулами действуют <span class="kw">межмолекулярные силы</span> — притяжение на расстоянии, отталкивание вблизи.</li>
+      <li>Притяжение создаёт <span class="kw">внутреннее давление</span> ∝ 1/V².</li>
+    </ul>
+    <h3>Уравнение Ван-дер-Ваальса</h3>
+    <div class="formula">(p + a/V²)(V − b) = RT   (для 1 моля)
+(p + a·ν²/V²)(V − ν·b) = νRT  (для ν молей)
+
+a — постоянная, учитывающая межмолекулярное притяжение
+b — постоянная (эффективный объём молей молекул)</div>
+    <h3>Изотермы Ван-дер-Ваальса</h3>
+    <p>При T > Tкр — монотонные изотермы (газ). При T < Tкр — S-образные, физически нереализуемый участок (жидкость и газ сосуществуют). <span class="kw">Критическая точка:</span></p>
+    <div class="formula">Tкр = 8a/(27Rb),  Vкр = 3b,  pкр = a/(27b²)</div>
+  </div>
+</div>
+
+<!-- Q28 -->
+<div class="question-card" data-cat="physics" data-id="28">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">28</span>
+    <span class="q-title">Жидкости. Поверхностное натяжение. Краевой угол. Капиллярность</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Поверхностное натяжение</h3>
+    <p>Молекулы поверхностного слоя жидкости находятся в условиях несбалансированных сил притяжения → стремление уменьшить площадь поверхности.</p>
+    <div class="formula">F = σ · l   (σ — коэффициент поверхностного натяжения, Н/м)
+Энергия поверхности: W = σ · S</div>
+    <h3>Краевой угол (угол смачивания θ)</h3>
+    <p>Угол между касательной к поверхности жидкости и твёрдой поверхностью:</p>
+    <ul>
+      <li>θ < 90° → <span class="kw2">смачивание</span> (вода + стекло)</li>
+      <li>θ > 90° → <span class="kw">несмачивание</span> (ртуть + стекло)</li>
+    </ul>
+    <div class="formula">Уравнение Юнга: cos θ = (σ_тж − σ_жж) / σ_жг</div>
+    <h3>Капиллярность</h3>
+    <p>В узких трубках (капиллярах) жидкость поднимается или опускается:</p>
+    <div class="formula">h = 2σ·cos θ / (ρ·g·r)
+
+h > 0 при смачивании (вода поднимается)
+h < 0 при несмачивании (ртуть опускается)</div>
+    <p>Объясняет всасывание воды растениями, работу бумажных полотенец, действие фитиля.</p>
+  </div>
+</div>
+
+<!-- Q29 -->
+<div class="question-card" data-cat="physics" data-id="29">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">29</span>
+    <span class="q-title">Теплота, работа и внутренняя энергия. Первое начало термодинамики</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Внутренняя энергия</h3>
+    <p><span class="kw">Внутренняя энергия U</span> — полная кинетическая и потенциальная энергия всех частиц системы. Является функцией состояния.</p>
+    <div class="formula">Для идеального газа: U = ν·(i/2)·R·T
+i — число степеней свободы молекулы (одноатомный i=3, двухатомный i=5)</div>
+    <h3>Первое начало термодинамики</h3>
+    <div class="formula">ΔU = Q − A    или    Q = ΔU + A
+
+Q — теплота, полученная системой
+A — работа, совершённая системой
+dU = δQ − δA,  δA = p·dV</div>
+    <h3>Применение к процессам</h3>
+    <ul>
+      <li><span class="kw">Изохорный</span> (V=const): A=0, Q=ΔU=ν·Cᵥ·ΔT</li>
+      <li><span class="kw">Изобарный</span> (p=const): Q=ΔU+p·ΔV=ν·Cₚ·ΔT</li>
+      <li><span class="kw">Изотермный</span> (T=const): ΔU=0, Q=A=ν·RT·ln(V₂/V₁)</li>
+      <li><span class="kw">Адиабатный</span> (Q=0): ΔU=−A, pVᵞ=const (ᵞ=Cₚ/Cᵥ)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q30 -->
+<div class="question-card" data-cat="physics" data-id="30">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">30</span>
+    <span class="q-title">Обратимые и необратимые процессы. Цикл Карно. Второе начало термодинамики</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Обратимые и необратимые процессы</h3>
+    <p><span class="kw">Обратимый процесс</span> — может идти как в прямом, так и в обратном направлении без изменений в среде. Реальные процессы — необратимы (трение, теплопроводность, диффузия).</p>
+    <h3>Цикл Карно</h3>
+    <p>Состоит из 4 обратимых процессов: изотермное расширение (T₁) → адиабатное расширение → изотермное сжатие (T₂) → адиабатное сжатие.</p>
+    <div class="formula">КПД цикла Карно:  η = 1 − T₂/T₁ = (T₁−T₂)/T₁
+
+T₁ — температура нагревателя (К)
+T₂ — температура холодильника (К)</div>
+    <p>КПД Карно — максимально возможный для данных T₁, T₂.</p>
+    <h3>Второе начало термодинамики</h3>
+    <div class="highlight-box">
+      <p><span class="kw">Формулировка Клаузиуса:</span> невозможно передать теплоту от холодного тела к горячему без совершения работы.<br>
+      <span class="kw">Формулировка Кельвина:</span> невозможно создать тепловую машину с КПД 100%.<br>
+      <span class="kw">Энтропия:</span> dS = δQ/T (для обратимого процесса). Энтропия изолированной системы не убывает: ΔS ≥ 0.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q31 -->
+<div class="question-card" data-cat="physics" data-id="31">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">31</span>
+    <span class="q-title">Напряжённость электрического поля и её связь с потенциалом. ЭДС. Закон Ома</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Напряжённость электрического поля</h3>
+    <div class="formula">E⃗ = F⃗/q₀ — силовая характеристика поля (В/м)
+
+Поле точечного заряда: E = kq/r²  (k = 9·10⁹ Н·м²/Кл²)</div>
+    <h3>Потенциал и связь с напряжённостью</h3>
+    <div class="formula">φ = W/q₀ — энергетическая характеристика (В)
+
+E⃗ = −grad φ = −∇φ
+Ex = −∂φ/∂x,  Ey = −∂φ/∂y,  Ez = −∂φ/∂z</div>
+    <p>Напряжение: U = φ₁ − φ₂ = ∫₁² E⃗·dl⃗ (работа по перемещению заряда q: A = q·U)</p>
+    <h3>ЭДС (электродвижущая сила)</h3>
+    <p>ЭДС — работа сторонних сил по перемещению единичного положительного заряда по замкнутой цепи.</p>
+    <div class="formula">ε = A_стор / q</div>
+    <h3>Закон Ома</h3>
+    <div class="formula">Для участка цепи: I = U/R
+Для полной цепи:  I = ε / (R + r)
+Обобщённый:       I·(R+r) = ε,  U = ε − I·r</div>
+    <p>r — внутреннее сопротивление источника. При КЗ (R=0): I_кз = ε/r.</p>
+  </div>
+</div>
+
+<!-- Q32 -->
+<div class="question-card" data-cat="physics" data-id="32">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">32</span>
+    <span class="q-title">Сопротивление проводников. Сверхпроводимость. Работа и мощность тока. Закон Джоуля-Ленца</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Сопротивление проводников</h3>
+    <div class="formula">R = ρ·l/S
+
+ρ — удельное сопротивление (Ом·м)
+l — длина проводника, S — площадь сечения</div>
+    <h3>Зависимость от температуры</h3>
+    <div class="formula">ρ(T) = ρ₀·[1 + α·(T−T₀)]
+α — температурный коэффициент сопротивления (К⁻¹)</div>
+    <p>Для металлов α > 0 (R растёт с T). Для полупроводников α < 0 (R падает с T).</p>
+    <h3>Сверхпроводимость</h3>
+    <p>При T < Tкр ряд материалов полностью теряют сопротивление. Эффект Мейснера — выталкивание магнитного поля. Применение: МРТ, магнитные левитационные поезда.</p>
+    <h3>Работа и мощность тока. Закон Джоуля-Ленца</h3>
+    <div class="formula">A = q·U = I·U·t        P = I·U = I²·R = U²/R
+Закон Джоуля-Ленца: Q = I²·R·t (теплота при прохождении тока)</div>
+  </div>
+</div>
+
+<!-- Q33 -->
+<div class="question-card" data-cat="physics" data-id="33">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">33</span>
+    <span class="q-title">Переменный ток. Сопротивление, индуктивность и ёмкость. Работа и мощность переменного тока</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Основные характеристики</h3>
+    <div class="formula">i = Im·sin(ωt + φ₀),  u = Um·sin(ωt)
+Im — амплитуда тока, Um — амплитуда напряжения
+ω = 2πf — угловая частота
+
+Действующие значения: I = Im/√2,  U = Um/√2</div>
+    <h3>Элементы цепи переменного тока</h3>
+    <ul>
+      <li><span class="kw">Активное сопротивление R:</span> ток и напряжение в фазе.</li>
+      <li><span class="kw">Индуктивность L:</span> XL = ωL, ток отстаёт от напряжения на π/2.</li>
+      <li><span class="kw">Ёмкость C:</span> XC = 1/(ωC), ток опережает напряжение на π/2.</li>
+    </ul>
+    <h3>Последовательный RLC-контур</h3>
+    <div class="formula">Z = √(R² + (XL−XC)²) — полное сопротивление (импеданс)
+I = U/Z
+cos φ = R/Z — коэффициент мощности
+φ = arctan((XL−XC)/R)</div>
+    <h3>Резонанс</h3>
+    <div class="formula">XL = XC → ω₀ = 1/√(LC), Z_min = R</div>
+    <h3>Мощность переменного тока</h3>
+    <div class="formula">P = U·I·cos φ (активная мощность)
+Q_rea = U·I·sin φ (реактивная)
+S = U·I (полная)</div>
+  </div>
+</div>
+
+<!-- Q34 -->
+<div class="question-card" data-cat="physics" data-id="34">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">34</span>
+    <span class="q-title">Магнитное поле. Действие на ток. Закон Ампера. Правило Ленца</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Магнитное поле</h3>
+    <p>Создаётся движущимися зарядами и токами. Характеризуется <span class="kw">вектором магнитной индукции B⃗</span> (Тл).</p>
+    <div class="formula">Сила Лоренца: F⃗ = q·v⃗ × B⃗,  |F| = q·v·B·sinα</div>
+    <h3>Закон Ампера</h3>
+    <p>Сила на элемент проводника с током в магнитном поле:</p>
+    <div class="formula">dF⃗ = I·dl⃗ × B⃗,  |dF| = I·dl·B·sinα
+Для прямого проводника: F = I·l·B·sinα</div>
+    <p><span class="kw">Правило левой руки:</span> четыре пальца — направление тока, поле входит в ладонь → большой палец — направление силы.</p>
+    <h3>Правило Ленца</h3>
+    <p>Индукционный ток в контуре направлен так, чтобы <span class="kw">противодействовать</span> изменению магнитного потока, его вызвавшего.</p>
+    <div class="formula">Магнитный поток: Φ = B·S·cos α  (Вб)
+Закон Фарадея: ε = −dΦ/dt</div>
+  </div>
+</div>
+
+<!-- Q35 -->
+<div class="question-card" data-cat="physics" data-id="35">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">35</span>
+    <span class="q-title">Электромагнитная индукция. Самоиндукция. Закон Био-Савара-Лапласа</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Электромагнитная индукция</h3>
+    <p>Явление возникновения ЭДС в контуре при изменении магнитного потока через него (Фарадей, 1831):</p>
+    <div class="formula">ε = −dΦ/dt,  Φ = ∫B⃗·dS⃗</div>
+    <h3>Самоиндукция</h3>
+    <p>При изменении тока в катушке меняется её собственный магнитный поток → возникает ЭДС самоиндукции:</p>
+    <div class="formula">Φ = L·I  (L — индуктивность, Гн)
+ε_s = −L · dI/dt
+
+Энергия магнитного поля катушки: W = L·I²/2</div>
+    <h3>Закон Био-Савара-Лапласа</h3>
+    <p>Магнитная индукция от элемента проводника с током:</p>
+    <div class="formula">dB⃗ = (μ₀/4π) · (I·dl⃗ × r̂) / r²
+
+μ₀ = 4π·10⁻⁷ Гн/м — магнитная постоянная
+
+Поле прямого бесконечного проводника: B = μ₀·I/(2πr)
+Поле в центре кругового витка: B = μ₀·I/(2R)
+Поле соленоида: B = μ₀·n·I (n — витков/м)</div>
+  </div>
+</div>
+
+<!-- ASTRONOMY SECTION -->
+<div class="section-header astro">🌌 Астрономия — Сферическая и Практическая</div>
+
+<!-- Q36 -->
+<div class="question-card" data-cat="astro" data-id="36">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">36</span>
+    <span class="q-title">Небесная сфера. Основы сферической астрономии. Видимое суточное вращение. Ось мира относительно горизонта</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Небесная сфера</h3>
+    <p><span class="kw">Небесная сфера</span> — воображаемая сфера произвольного радиуса с центром в точке наблюдения, на которую проецируются все небесные тела. Служит для описания видимого положения объектов.</p>
+    <h3>Основные элементы</h3>
+    <ul>
+      <li><span class="kw">Зенит Z</span> — точка небесной сферы над головой наблюдателя; <span class="kw">Надир Z'</span> — противоположная.</li>
+      <li><span class="kw">Горизонт</span> — большой круг, перпендикулярный направлению отвеса.</li>
+      <li><span class="kw">Ось мира PP'</span> — ось вращения небесной сферы (параллельна оси вращения Земли).</li>
+      <li><span class="kw">Полюса мира:</span> Северный P (рядом с Полярной звездой) и Южный P'.</li>
+      <li><span class="kw">Небесный экватор</span> — большой круг, перпендикулярный оси мира.</li>
+      <li><span class="kw">Меридиан наблюдателя</span> — большой круг через Z, P, Z', P'.</li>
+    </ul>
+    <h3>Видимое суточное вращение</h3>
+    <p>Из-за вращения Земли все светила описывают суточные параллели — окружности, параллельные небесному экватору. Вращение — с востока на запад с периодом ~ 24 часа.</p>
+    <h3>Ось мира и горизонт</h3>
+    <div class="formula">Угол между осью мира и горизонтом = φ (географическая широта)
+Высота полюса мира над горизонтом = φ</div>
+    <p>На полюсе (φ=90°) ось мира вертикальна, светила ходят по горизонтальным параллелям. На экваторе (φ=0°) ось мира горизонтальна.</p>
+  </div>
+</div>
+
+<!-- Q37 -->
+<div class="question-card" data-cat="astro" data-id="37">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">37</span>
+    <span class="q-title">Астрономические координаты: горизонтальные и экваториальные. Кульминация. Высота светила в меридиане. Условие видимости</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Горизонтальная система координат</h3>
+    <ul>
+      <li><span class="kw">Высота h</span> — угол между горизонтом и направлением на светило (от −90° до +90°). Зенитное расстояние: z = 90° − h.</li>
+      <li><span class="kw">Азимут A</span> — угол в плоскости горизонта от точки Юга до вертикального круга светила (0°–360°, по часовой стрелке).</li>
+    </ul>
+    <h3>Экваториальная система координат</h3>
+    <ul>
+      <li><span class="kw">Склонение δ</span> — угол от небесного экватора до светила (от −90° до +90°).</li>
+      <li><span class="kw">Прямое восхождение α</span> (RA) — угол от точки весеннего равноденствия ♈ до часового круга светила (0h–24h).</li>
+      <li><span class="kw">Часовой угол t</span> — угол от меридиана до часового круга светила (0h–24h).</li>
+    </ul>
+    <h3>Кульминация</h3>
+    <p>Прохождение светила через меридиан наблюдателя. <span class="kw">Верхняя кульминация</span> — максимальная высота (t=0), <span class="kw">нижняя</span> — минимальная (t=12h).</p>
+    <h3>Высота в верхней кульминации</h3>
+    <div class="formula">h = 90° − |φ − δ|  (если φ и δ одного знака, светило к югу от зенита)
+Общая формула: h_max = 90° − φ + δ  (для δ > 0 и φ > δ)</div>
+    <h3>Условие видимости</h3>
+    <p>Светило видимо над горизонтом (h > 0°). Незаходящее: δ > 90°−φ. Невосходящее: δ < −(90°−φ).</p>
+  </div>
+</div>
+
+<!-- Q38 -->
+<div class="question-card" data-cat="astro" data-id="38">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">38</span>
+    <span class="q-title">Движение Земли вокруг Солнца. Видимое годичное движение Солнца по эклиптике. Основные точки эклиптики</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Движение Земли</h3>
+    <p>Земля обращается вокруг Солнца по эллиптической орбите за ~ 365.25 суток. <span class="kw">Перигелий</span> (~3 января) — ближайшая к Солнцу точка. <span class="kw">Афелий</span> (~4 июля) — дальнейшая.</p>
+    <h3>Эклиптика</h3>
+    <p><span class="kw">Эклиптика</span> — видимый путь Солнца по небесной сфере в течение года. Наклонена к небесному экватору под углом ε ≈ 23°27'.</p>
+    <h3>Основные точки эклиптики</h3>
+    <ul>
+      <li><span class="kw">Точка весеннего равноденствия ♈</span> — Солнце переходит из южного полушария в северное (~20 марта). Начало координат RA.</li>
+      <li><span class="kw">Точка летнего солнцестояния ♋</span> — Солнце достигает δmax = +23°27' (~21 июня). Самый длинный день.</li>
+      <li><span class="kw">Точка осеннего равноденствия ♎</span> — Солнце переходит в южное полушарие (~22 сентября).</li>
+      <li><span class="kw">Точка зимнего солнцестояния ♑</span> — δmin = −23°27' (~22 декабря). Самый короткий день.</li>
+    </ul>
+    <div class="formula">Эклиптические координаты: λ (долгота), β (широта)</div>
+  </div>
+</div>
+
+<!-- Q39 -->
+<div class="question-card" data-cat="astro" data-id="39">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">39</span>
+    <span class="q-title">Тропический год. Зодиак. Смена времён года. Единицы времени. Звёздное и солнечное время</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Тропический год</h3>
+    <div class="formula">T_тропич = 365 дней 5 часов 48 мин 46 сек ≈ 365.2422 суток
+(от равноденствия до равноденствия)</div>
+    <h3>Зодиакальные созвездия</h3>
+    <p>12 созвездий, через которые проходит эклиптика: Овен, Телец, Близнецы, Рак, Лев, Дева, Весы, Скорпион, Стрелец, Козерог, Водолей, Рыбы. Солнце находится в каждом ~1 месяц.</p>
+    <h3>Смена времён года</h3>
+    <p>Вызвана наклоном оси Земли (23°27') к плоскости орбиты. Летом в данном полушарии: Солнце высоко → дни длиннее → больше тепла. Зимой — наоборот.</p>
+    <h3>Единицы времени</h3>
+    <ul>
+      <li><span class="kw">Звёздные сутки</span> — период вращения Земли относительно звёзд: 23ч 56мин 04с.</li>
+      <li><span class="kw">Солнечные (истинные) сутки</span> — период между двумя кульминациями Солнца: ~24ч 03мин (неравномерны).</li>
+      <li><span class="kw">Средние солнечные сутки</span> — 24 часа ровно (по среднему Солнцу).</li>
+    </ul>
+    <h3>Звёздное и солнечное время</h3>
+    <div class="formula">Звёздное время S = часовой угол точки ♈ = α + t (светила)
+Местное среднее время: Tm = S − α_Солнца_среднего</div>
+  </div>
+</div>
+
+<!-- Q40 -->
+<div class="question-card" data-cat="astro" data-id="40">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">40</span>
+    <span class="q-title">История календаря. Старый и новый стиль. Звёздные каталоги. Астрономические ежегодники</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>История календаря</h3>
+    <p>Первые солнечные и лунные календари — Древний Египет, Вавилон. <span class="kw">Юлианский календарь</span> (Юлий Цезарь, 46 до н.э.): год = 365.25 суток, каждые 4 года — високосный. Погрешность: 3 дня за 400 лет.</p>
+    <p><span class="kw">Григорианский календарь</span> (папа Григорий XIII, 1582): скорректирован. Год = 365.2425 суток. Правило: год кратный 100 — невисокосный, кроме кратного 400.</p>
+    <h3>Старый и новый стиль</h3>
+    <p>«Старый стиль» (ст.с.) = юлианский; «Новый стиль» (н.с.) = григорианский. Разница в XX–XXI вв.: 13 суток.</p>
+    <h3>Звёздные каталоги</h3>
+    <p>Содержат координаты (α, δ), блеск, собственные движения звёзд. Важнейшие: <span class="kw">FK5, Hipparcos (1997), Gaia DR3 (2022)</span>. Эпоха: J2000.0.</p>
+    <h3>Астрономические ежегодники</h3>
+    <p>Содержат эфемериды Солнца, Луны, планет, восходы/заходы, уравнение времени, данные затмений.</p>
+    <h3>Универсальный инструмент (теодолит)</h3>
+    <p>Прибор для измерения горизонтальных и вертикальных углов. Применяется для определения координат и точного времени.</p>
+  </div>
+</div>
+
+<!-- Q41 -->
+<div class="question-card" data-cat="astro" data-id="41">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">41</span>
+    <span class="q-title">Определение широты и поправки часов. Приближённые методы определения географических координат и полуденной линии</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Определение широты</h3>
+    <p>Методы: измерение высоты Полюса мира (= φ) или зенитного расстояния светила в кульминации:</p>
+    <div class="formula">φ = 90° − z + δ (для верхней кульминации звезды к югу от зенита)
+φ = δ − z (для звезды в верхней кульминации к северу от зенита)</div>
+    <h3>Определение поправки часов</h3>
+    <p>Момент верхней кульминации Солнца (местный полдень) = 12h истинного солнечного времени. Поправка часов: u = T_показ − T_ист.</p>
+    <h3>Приближённые методы</h3>
+    <ul>
+      <li><span class="kw">Широта:</span> угол между направлением на Полярную звезду и горизонтом ≈ φ.</li>
+      <li><span class="kw">Полуденная линия:</span> метод биссектрисы — отметить тень до и после кульминации на одинаковой высоте, биссектриса угла указывает Север-Юг.</li>
+      <li><span class="kw">Долгота:</span> λ = λ₀ + ΔT·15°/ч (по разнице времён кульминации).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q42 -->
+<div class="question-card" data-cat="astro" data-id="42">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">42</span>
+    <span class="q-title">Кинематика Солнечной системы. Видимое движение планет</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Строение Солнечной системы</h3>
+    <p>Солнце + 8 планет (Меркурий, Венера, Земля, Марс, Юпитер, Сатурн, Уран, Нептун) + спутники, астероиды, кометы, ТНО.</p>
+    <h3>Законы Кеплера</h3>
+    <div class="formula">1-й: орбита планеты — эллипс, Солнце в фокусе.
+2-й: радиус-вектор заметает равные площади за равные времена.
+3-й: T²/a³ = const (T — период, a — большая полуось)</div>
+    <h3>Видимое движение планет</h3>
+    <ul>
+      <li><span class="kw">Прямое движение</span> — к востоку среди звёзд.</li>
+      <li><span class="kw">Попятное движение</span> — к западу (когда Земля обгоняет внешнюю планету или внутренняя обгоняет Землю).</li>
+      <li><span class="kw">Конфигурации:</span> соединение, противостояние (оппозиция), квадратура.</li>
+    </ul>
+    <div class="formula">Синодический период S и сидерический P:
+1/S = 1/P_земли − 1/P (внешние планеты)
+1/S = 1/P − 1/P_земли (внутренние)</div>
+  </div>
+</div>
+
+<!-- Q43 -->
+<div class="question-card" data-cat="astro" data-id="43">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">43</span>
+    <span class="q-title">Атмосферы и детали поверхности планет. Спутники и кольца планет. Проблемы жизни на планетах</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Атмосферы планет</h3>
+    <ul>
+      <li><span class="kw">Меркурий:</span> практически нет атмосферы (следы гелия).</li>
+      <li><span class="kw">Венера:</span> плотная CO₂-атмосфера, T = 460°C, давление 92 атм.</li>
+      <li><span class="kw">Марс:</span> разрежённая CO₂-атмосфера, давление 0.006 атм, пылевые бури.</li>
+      <li><span class="kw">Юпитер, Сатурн:</span> H₂+He, мощные атмосферы, нет твёрдой поверхности.</li>
+    </ul>
+    <h3>Кольца планет</h3>
+    <p>Кольца Сатурна — лёд и пыль, ширина ~80 000 км, толщина ~100 м. Кольца есть также у Юпитера, Урана, Нептуна.</p>
+    <h3>Проблема жизни</h3>
+    <p>Условия: жидкая вода, подходящая температура, атмосфера. Кандидаты: Марс (в прошлом?), Европа (подлёдный океан), Энцелад (гейзеры воды). Поиск ведут зонды NASA, ESA.</p>
+  </div>
+</div>
+
+<!-- Q44 -->
+<div class="question-card" data-cat="astro" data-id="44">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">44</span>
+    <span class="q-title">Деление планет на группы по физическим характеристикам. Малые планеты</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Планеты земной группы</h3>
+    <p>Меркурий, Венера, Земля, Марс. Особенности: <span class="kw">малые размеры и массы, высокая плотность (3.9–5.5 г/см³), твёрдая поверхность, мало спутников</span>, медленное вращение.</p>
+    <h3>Планеты-гиганты</h3>
+    <p>Юпитер, Сатурн — газовые гиганты (H+He); Уран, Нептун — ледяные гиганты (H₂O, CH₄, NH₃ в виде льда). Особенности: <span class="kw">большие размеры и массы, малая плотность (0.7–1.6 г/см³), нет твёрдой поверхности, кольца, много спутников</span>, быстрое вращение.</p>
+    <div class="formula">Плотность Юпитера ≈ 1.3 г/см³ (чуть больше воды)
+Масса Юпитера ≈ 318 масс Земли</div>
+    <h3>Малые планеты (астероиды)</h3>
+    <p>Более 1.2 млн зарегистрированных. Сосредоточены в главном поясе астероидов (между Марсом и Юпитером). Крупнейший — Церера (D≈950 км, статус: карликовая планета). Пояс Койпера — за Нептуном.</p>
+  </div>
+</div>
+
+<!-- Q45 -->
+<div class="question-card" data-cat="astro" data-id="45">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">45</span>
+    <span class="q-title">Размеры, масса, периоды обращения астероидов. Особенности орбит. Наиболее интересные астероиды</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Физические характеристики</h3>
+    <div class="formula">Размеры: от нескольких метров до ~950 км (Церера)
+Средний размер большинства: 1−100 км
+Суммарная масса пояса: ~3.0·10²¹ кг ≈ 4% массы Луны</div>
+    <h3>Орбиты</h3>
+    <p>Орбиты в главном поясе: a = 2.2–3.3 а.е. Наклон к эклиптике: 0–30°. Эксцентриситет: 0.07–0.2.</p>
+    <ul>
+      <li><span class="kw">Щели Кирквуда</span> — пустые зоны из-за резонансов с Юпитером.</li>
+      <li><span class="kw">Астероиды-троянцы</span> — в точках Лагранжа L4, L5 Юпитера.</li>
+      <li><span class="kw">АСЗ</span> (астероиды, сближающиеся с Землёй): группы Амура, Аполлона, Атена.</li>
+    </ul>
+    <h3>Интересные астероиды</h3>
+    <ul>
+      <li><span class="kw">Апофис</span> — пройдёт на расстоянии 31 000 км от Земли в 2029 году.</li>
+      <li><span class="kw">Итокава</span> — исследован зондом Hayabusa (образцы доставлены в 2010).</li>
+      <li><span class="kw">Рюгу</span> — богат органикой; Hayabusa-2 доставил образцы в 2020.</li>
+      <li><span class="kw">Психея</span> — металлический астероид, миссия NASA Psyche (запуск 2023).</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q46 -->
+<div class="question-card" data-cat="astro" data-id="46">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">46</span>
+    <span class="q-title">Краткопериодические и долгопериодические кометы. Строение комет. Механизм свечения</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Классификация комет</h3>
+    <ul>
+      <li><span class="kw">Краткопериодические</span> (T < 200 лет): пришли из пояса Койпера. Пример: комета Галлея (P ≈ 75.3 лет).</li>
+      <li><span class="kw">Долгопериодические</span> (T > 200 лет, до миллионов лет): пришли из облака Оорта.</li>
+    </ul>
+    <h3>Строение кометы</h3>
+    <ul>
+      <li><span class="kw">Ядро</span> — «грязный снежок» (водяной лёд + пыль + органика), D = 1–50 км.</li>
+      <li><span class="kw">Кома</span> — облако газа и пыли вокруг ядра при сублимации льда, D до 10⁶ км.</li>
+      <li><span class="kw">Хвосты:</span><br>
+        &nbsp;I тип — ионный (голубой, прямой) — отталкивается солнечным ветром, направлен прочь от Солнца.<br>
+        &nbsp;II тип — пылевой (желтоватый, изогнутый) — давление света, следует за орбитой.</li>
+    </ul>
+    <h3>Механизм свечения</h3>
+    <p>Кома и ионный хвост — <span class="kw">флуоресценция</span> и <span class="kw">ионизация</span> под действием УФ-излучения Солнца. Пылевой хвост — рассеяние солнечного света.</p>
+  </div>
+</div>
+
+<!-- Q47 -->
+<div class="question-card" data-cat="astro" data-id="47">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">47</span>
+    <span class="q-title">Распад комет. Наиболее интересные кометы. Гипотеза о происхождении</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Распад комет</h3>
+    <p>При каждом прохождении через перигелий ядро теряет вещество (испарение). После многих оборотов ядро разрушается → <span class="kw">метеорные потоки</span> (рои). Примеры: Персеиды ← комета Свифта-Туттла, Леониды ← комета Темпля-Туттла.</p>
+    <p>Иногда кометы разрушаются от приливных сил (комета Шумейкеров-Леви 9 — распалась и упала на Юпитер, 1994).</p>
+    <h3>Известные кометы</h3>
+    <ul>
+      <li><span class="kw">Галлея</span> — первая комета с предсказанным возвращением. Последний визит: 1986.</li>
+      <li><span class="kw">Хейла-Боппа</span> (1997) — одна из ярчайших XX века, гигантское ядро ~60 км.</li>
+      <li><span class="kw">67P/Чурюмов-Герасименко</span> — исследована зондом Rosetta (ESA, 2014–2016).</li>
+    </ul>
+    <h3>Гипотезы о происхождении</h3>
+    <ul>
+      <li><span class="kw">Облако Оорта</span> (Оорт, 1950) — сферическое гало из 10¹² ядер комет на расстоянии 10 000–100 000 а.е. Источник долгопериодических комет.</li>
+      <li><span class="kw">Пояс Койпера</span> — дисковая область 30–50 а.е. Источник краткопериодических комет.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Q48 -->
+<div class="question-card" data-cat="astro" data-id="48">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">48</span>
+    <span class="q-title">Вращение небесной сферы на различных широтах. Эклиптическая система координат. Символика планет</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Вращение на разных широтах</h3>
+    <ul>
+      <li><span class="kw">Экватор (φ=0°):</span> ось мира лежит в горизонте. Все звёзды восходят и заходят. Суточные параллели — вертикальные.</li>
+      <li><span class="kw">Полюс (φ=90°):</span> ось мира вертикальна. Звёзды движутся горизонтально. Незаходящих и невосходящих нет — все звёзды незаходящие или невосходящие.</li>
+      <li><span class="kw">Средние широты:</span> часть звёзд незаходящие (δ > 90°−φ), часть невосходящие (δ < −(90°−φ)).</li>
+    </ul>
+    <h3>Эклиптическая система координат</h3>
+    <ul>
+      <li><span class="kw">Эклиптическая долгота λ</span> — от точки ♈ по эклиптике (0°–360°).</li>
+      <li><span class="kw">Эклиптическая широта β</span> — от эклиптики (−90° до +90°).</li>
+    </ul>
+    <h3>Астрономические символы планет</h3>
+    <div class="formula">☿ Меркурий   ♀ Венера   ⊕ Земля   ♂ Марс
+♃ Юпитер    ♄ Сатурн   ♅ Уран    ♆ Нептун
+⊙ Солнце    ☽ Луна     ♇ Плутон</div>
+  </div>
+</div>
+
+<!-- Q49 -->
+<div class="question-card" data-cat="astro" data-id="49">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">49</span>
+    <span class="q-title">Поясное и декретное время. Всемирное время. Атомный стандарт. Местное время и долгота</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Местное время и долгота</h3>
+    <div class="formula">T_местное = T_Гринвич + λ/15°  (λ в градусах, Т в часах)
+Разница местного времени: ΔT = Δλ / 15°</div>
+    <h3>Поясное время</h3>
+    <p>Земля разделена на 24 часовых пояса по 15° долготы. Поясное время = среднее солнечное время центрального меридиана пояса. Номер пояса n = λ/15° (округление).</p>
+    <h3>Декретное время</h3>
+    <p>Поясное время, сдвинутое на 1 час вперёд по решению правительства (декрет). Экономит электроэнергию.</p>
+    <h3>Всемирное время (UTC)</h3>
+    <p>Шкала времени на основе меридиана Гринвича (λ=0°). UTC — основа всех систем времени.</p>
+    <h3>Атомный стандарт времени</h3>
+    <p>TAI (Международное атомное время) — основан на 9 192 631 770 периодах излучения атома Cs-133. Точность ~10⁻¹⁶. UTC = TAI − (коррекционные секунды, «секунды координации»).</p>
+    <div class="formula">Соотношение: UTC = TAI − n (n — целое число секунд, добавляемых для синхронизации с вращением Земли)</div>
+  </div>
+</div>
+
+<!-- Q50 -->
+<div class="question-card" data-cat="astro" data-id="50">
+  <div class="q-header" onclick="toggleCard(this)">
+    <span class="q-num">50</span>
+    <span class="q-title">Развитие астрономии в Средней Азии. Работы Бируни и Улугбека</span>
+    <button class="done-btn" onclick="toggleDone(event,this)">✓ ИЗУЧЕНО</button>
+    <span class="q-arrow">▼</span>
+  </div>
+  <div class="q-body">
+    <h3>Золотой век исламской астрономии (IX–XV вв.)</h3>
+    <p>Учёные Средней Азии переводили греческих авторов (Птолемей, Аристотель) и развивали астрономию. Создавались обсерватории, составлялись таблицы, уточнялись параметры орбит.</p>
+    <h3>Абу Райхан аль-Бируни (973–1048)</h3>
+    <ul>
+      <li>Уроженец Хорезма. Один из величайших учёных Средневековья.</li>
+      <li><span class="kw">«Китаб ат-тафхим»</span> — энциклопедия по астрономии, математике, географии.</li>
+      <li>Вычислил радиус Земли (~6339.6 км), используя наблюдение угла депрессии горизонта с горы. Ошибка &lt; 1%!</li>
+      <li>Доказал возможность гелиоцентрической системы за 500 лет до Коперника.</li>
+      <li>Измерил координаты многих городов, написал «Геодезию» и «Индию».</li>
+    </ul>
+    <h3>Мирзо Улугбек (1394–1449)</h3>
+    <ul>
+      <li>Тимуридский правитель и учёный, внук Тамерлана. Центр его деятельности — Самарканд.</li>
+      <li><span class="kw">Самаркандская обсерватория</span> (1428–1429) — крупнейшая в мире того времени. Главный инструмент — мраморный квадрант радиусом 40 м.</li>
+      <li><span class="kw">«Зидж-и Гургани»</span> — звёздный каталог 1018 звёзд с высочайшей точностью (ошибка в долготе &lt; 1').</li>
+      <li>Определил длину звёздного года: 365 дней 6 часов 10 мин 8 с (ошибка &lt; 1 мин).</li>
+      <li>Каталог Улугбека использовался европейскими астрономами вплоть до XVII века.</li>
+    </ul>
+    <div class="highlight-box">
+      <p><span class="kw2">Вклад в мировую науку:</span> учёные Средней Азии — Бируни, Улугбек, аль-Фергани, аль-Хорезми — создали фундамент для европейской астрономии и математики эпохи Возрождения.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <span>// МАТЕМАТИКА · ФИЗИКА · АСТРОНОМИЯ // 50 БИЛЕТОВ //</span>
+</footer>
+
+<script>
+// State
+let currentFilter = 'all';
+let currentCat = 'all';
+let doneSet = new Set(JSON.parse(localStorage.getItem('doneCards') || '[]'));
+
+// Init
+function init() {
+  updateProgress();
+  applyDoneState();
+}
+
+function applyDoneState() {
+  document.querySelectorAll('.question-card').forEach(card => {
+    const id = card.dataset.id;
+    if (doneSet.has(id)) {
+      card.classList.add('done');
+      const btn = card.querySelector('.done-btn');
+      if (btn) btn.textContent = '✓ ИЗУЧЕНО';
+    }
+  });
+}
+
+// Toggle open/close
+function toggleCard(header) {
+  const card = header.closest('.question-card');
+  card.classList.toggle('open');
+}
+
+// Toggle done
+function toggleDone(event, btn) {
+  event.stopPropagation();
+  const card = btn.closest('.question-card');
+  const id = card.dataset.id;
+  if (doneSet.has(id)) {
+    doneSet.delete(id);
+    card.classList.remove('done');
+    btn.textContent = '✓ ИЗУЧЕНО';
+  } else {
+    doneSet.add(id);
+    card.classList.add('done');
+    btn.textContent = '✓ ИЗУЧЕНО';
+  }
+  localStorage.setItem('doneCards', JSON.stringify([...doneSet]));
+  updateProgress();
+}
+
+// Progress bar
+function updateProgress() {
+  const total = 50;
+  const done = doneSet.size;
+  const pct = (done / total) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = done + ' / ' + total;
+}
+
+// Filter by status
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+// Filter by category
+function filterCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+// Search
+function filterCards() {
+  applyFilters();
+}
+
+function applyFilters() {
+  const query = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.question-card').forEach(card => {
+    const title = card.querySelector('.q-title').textContent.toLowerCase();
+    const id = card.dataset.id;
+    const cat = card.dataset.cat;
+
+    const matchSearch = !query || title.includes(query);
+    const matchCat = currentCat === 'all' || cat === currentCat;
+    const matchFilter =
+      currentFilter === 'all' ||
+      (currentFilter === 'done' && doneSet.has(id)) ||
+      (currentFilter === 'open' && !doneSet.has(id));
+
+    if (matchSearch && matchCat && matchFilter) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  // Show/hide section headers
+  document.querySelectorAll('.section-header').forEach(header => {
+    // Find following cards
+    let next = header.nextElementSibling;
+    let hasVisible = false;
+    while (next && !next.classList.contains('section-header')) {
+      if (next.classList.contains('question-card') && !next.classList.contains('hidden')) {
+        hasVisible = true;
+        break;
+      }
+      next = next.nextElementSibling;
+    }
+    header.style.display = hasVisible ? '' : 'none';
+  });
+}
+
+init();
+</script>
+</body>
+</html>
